@@ -1,0 +1,13 @@
+apiVersion: apiserver.config.k8s.io/v1
+kind: EncryptionConfiguration
+resources:
+  - resources:
+      - secrets
+    providers:
+      - aescbc:
+          keys:
+            - name: key1
+              # This is a base64 encoded random 32-byte key
+              # In real life, generate this using: head -c 32 /dev/urandom | base64
+              secret: ZmFkwR1/2byWt3o1EjjNQOi8JxtR6kjwxOtks8r77YY=
+      - identity: {}

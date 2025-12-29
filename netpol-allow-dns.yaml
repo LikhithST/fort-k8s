@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns-access
+  namespace: default
+spec:
+  podSelector: {}          # Apply to ALL pods in default ns
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system # DNS lives here
+    - podSelector:
+        matchLabels:
+          k8s-app: kube-dns # The specific DNS pod
+    ports:
+    - protocol: UDP
+      port: 53             # DNS Standard Port
+    - protocol: TCP
+      port: 53

@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: bank-db
+spec:
+  ports:
+  - port: 5432
+  selector:
+    app: bank-db
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bank-db
+spec:
+  selector:
+    matchLabels:
+      app: bank-db
+  template:
+    metadata:
+      labels:
+        app: bank-db
+    spec:
+      containers:
+      - name: postgres
+        image: postgres:13
+        env:
+        # FLAW 1: Plain text password in YAML
+        - name: POSTGRES_PASSWORD
+          value: "password123"
+        # FLAW 2: No Resource Limits (DoS risk)
+        # FLAW 3: Runs as Root (Default)

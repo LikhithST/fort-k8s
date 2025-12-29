@@ -1,0 +1,82 @@
+# ---------------------------------------------------------
+# 1. FRONTEND POLICY (The missing piece!)
+# Needs Egress to talk to the API.
+# ---------------------------------------------------------
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: frontend-policy
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      app: bank-frontend   # Select the Frontend Pods
+  policyTypes:
+  - Egress                 # We are controlling Outgoing traffic
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app: bank-api    # Allow going TO the API
+    ports:
+    - protocol: TCP
+      port: 5000
+
+---
+# ---------------------------------------------------------
+# 2. API POLICY
+# Needs Ingress (from Frontend) AND Egress (to DB)
+# ---------------------------------------------------------
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: api-policy
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      app: bank-api        # Select the API Pods
+  policyTypes:
+  - Ingress
+  - Egress                 # <--- Added Egress here too!
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: bank-frontend
+    ports:
+    - protocol: TCP
+      port: 5000
+  egress:                  # API needs to talk to DB
+  - to:
+    - podSelector:
+        matchLabels:
+          app: bank-db
+    ports:
+    - protocol: TCP
+      port: 5432
+
+---
+# ---------------------------------------------------------
+# 3. DB POLICY
+# Only needs Ingress (from API)
+# ---------------------------------------------------------
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: db-policy
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      app: bank-db
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: bank-api
+    ports:
+    - protocol: TCP
+      port: 5432

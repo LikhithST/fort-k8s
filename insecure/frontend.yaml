@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: bank-frontend
+spec:
+  type: NodePort
+  ports:
+  - port: 80
+    nodePort: 30000
+  selector:
+    app: bank-frontend
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bank-frontend
+spec:
+  selector:
+    matchLabels:
+      app: bank-frontend
+  template:
+    metadata:
+      labels:
+        app: bank-frontend
+    annotations:
+        # ⚠️ This tells Kubernetes: "Frontend container must use the deny-write profile"
+        container.apparmor.security.beta.kubernetes.io/nginx: localhost/k8s-deny-write
+    spec:
+      containers:
+      - name: nginx
+        image: bank-frontend:v2
+        imagePullPolicy: Never
