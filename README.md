@@ -1,7 +1,7 @@
 # The Fortress: Kubernetes Security Hardening Lab
 
 ## Overview
-"The Fortress" is a comprehensive security engineering project designed to transform a vulnerable, insecure Kubernetes cluster into a hardened, zero-trust environment. This project demonstrates advanced proficiency in the **Certified Kubernetes Security Specialist (CKS)** domains.
+"The Fortress" is a comprehensive security engineering project designed to transform a vulnerable, insecure Kubernetes cluster into a hardened, zero-trust environment.
 
 The objective was to take a standard 3-tier application (Frontend, API, Database) and apply defense-in-depth strategies across the Supply Chain, Network, System, and Runtime layers.
 
