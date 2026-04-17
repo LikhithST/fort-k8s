@@ -1,16 +1,16 @@
-# 🏰 The Fortress: Kubernetes Security Hardening Lab
+# The Fortress: Kubernetes Security Hardening Lab
 
-## 📖 Overview
+## Overview
 "The Fortress" is a comprehensive security engineering project designed to transform a vulnerable, insecure Kubernetes cluster into a hardened, zero-trust environment. This project demonstrates advanced proficiency in the **Certified Kubernetes Security Specialist (CKS)** domains.
 
 The objective was to take a standard 3-tier application (Frontend, API, Database) and apply defense-in-depth strategies across the Supply Chain, Network, System, and Runtime layers.
 
-## 🏗️ Architecture
+## Architecture
 * **Cluster:** Kind (Kubernetes in Docker)
 * **OS:** Ubuntu 24.04 (Kernel Level Enforcement)
 * **Tools:** AppArmor, Falco, Trivy, Network Policies, Etcd Encryption.
 
-## 🛠️ Installation & Setup
+## Installation & Setup
 
 ### 1. Prerequisites
 Ensure you have the following tools installed on your host machine (Linux/Ubuntu recommended for AppArmor support):
@@ -67,7 +67,7 @@ kubectl get pods -w
 # Wait until all pods show STATUS: Running
 ```
 
-## 🛡️ Security Layers Implemented
+## Security Layers Implemented
 | Layer | Vulnerability | Remediation | Status |
 | :--- | :--- | :--- | :--- |
 | **Supply Chain** | Container running as Root (UID 0) | Refactored Dockerfile to use Non-Root User (10001) | ✅ Secured |
@@ -77,7 +77,7 @@ kubectl get pods -w
 | **Runtime** | Invisible intrusions | Deployed Falco for behavioral detection & alerting | ✅ Secured |
 | **Vulnerability**| High CVE counts in base images | Implemented Trivy scanning pipeline | ✅ Secured |
 
-## 🧪 Verification
+## Verification
 
 To verify the security controls are active, run the following proofs:
 
@@ -100,6 +100,4 @@ kubectl exec deploy/bank-frontend -- wget -qO- http://bank-db:5432
 kubectl logs -l app.kubernetes.io/name=falco -n falco -f
 # Open a shell in another terminal: kubectl exec -it deploy/bank-frontend -- sh
 # Expected: "Notice A shell was spawned..."
-```
----
-*Project maintained by Likhith*
+``` 
